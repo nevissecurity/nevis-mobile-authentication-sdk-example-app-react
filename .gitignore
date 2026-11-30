@@ -1,5 +1,5 @@
-# Created by https://www.toptal.com/developers/gitignore/api/buck,node,ruby,yalc,macos,xcode,android,fastlane,intellij,cocoapods,reactnative,androidstudio,visualstudiocode,yarn
-# Edit at https://www.toptal.com/developers/gitignore?templates=buck,node,ruby,yalc,macos,xcode,android,fastlane,intellij,cocoapods,reactnative,androidstudio,visualstudiocode,yarn
+# Created by https://www.toptal.com/developers/gitignore/api/buck,node,ruby,yalc,yarn,macos,xcode,android,fastlane,intellij,cocoapods,reactnative,androidstudio,visualstudiocode,swiftpackagemanager
+# Edit at https://www.toptal.com/developers/gitignore?templates=buck,node,ruby,yalc,yarn,macos,xcode,android,fastlane,intellij,cocoapods,reactnative,androidstudio,visualstudiocode,swiftpackagemanager
 
 ### Android ###
 # Gradle files
@@ -29,7 +29,6 @@ render.experimental.xml
 # Keystore files
 *.jks
 *.keystore
-keystore.properties
 
 # Google Services (e.g. APIs or Firebase)
 google-services.json
@@ -39,7 +38,6 @@ google-services.json
 
 ### Android Patch ###
 gen-external-apklibs
-.kotlin/
 
 # Replacement of .externalNativeBuild directories introduced
 # with Android Studio 3.5.
@@ -58,7 +56,6 @@ buck-out/
 #           - Also handy if you have a large number of dependant pods
 #           - AS PER https://guides.cocoapods.org/using/using-cocoapods.html NEVER IGNORE THE LOCK FILE
 Pods/
-Podfile.lock
 
 ### fastlane ###
 # fastlane - A streamlined workflow tool for Cocoa deployment
@@ -374,6 +371,8 @@ dist
 .expo
 __generated__
 
+### ReactNative.Buck Stack ###
+
 ### ReactNative.Node Stack ###
 # Logs
 
@@ -446,44 +445,6 @@ __generated__
 
 # yarn v2
 
-### ReactNative.macOS Stack ###
-# General
-
-# Icon must end with two \r
-
-# Thumbnails
-
-# Files that might appear in the root of a volume
-
-# Directories potentially created on remote AFP share
-
-### ReactNative.Android Stack ###
-# Gradle files
-
-# Local configuration file (sdk path, etc)
-
-# Log/OS Files
-
-# Android Studio generated files and folders
-
-# IntelliJ
-
-# Keystore files
-
-# Google Services (e.g. APIs or Firebase)
-
-# Android Profiling
-
-### ReactNative.Xcode Stack ###
-## User settings
-xcuserdata/
-
-## Xcode 8 and earlier
-*.xcscmblueprint
-*.xccheckout
-
-### ReactNative.Buck Stack ###
-
 ### ReactNative.Gradle Stack ###
 .gradle
 **/build/
@@ -507,6 +468,23 @@ gradle-app.setting
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 
+### ReactNative.Android Stack ###
+# Gradle files
+
+# Local configuration file (sdk path, etc)
+
+# Log/OS Files
+
+# Android Studio generated files and folders
+
+# IntelliJ
+
+# Keystore files
+
+# Google Services (e.g. APIs or Firebase)
+
+# Android Profiling
+
 ### ReactNative.Linux Stack ###
 *~
 
@@ -521,6 +499,25 @@ gradle-app.setting
 
 # .nfs files are created when an open file is removed but is still being accessed
 .nfs*
+
+### ReactNative.Xcode Stack ###
+## User settings
+xcuserdata/
+
+## Xcode 8 and earlier
+*.xcscmblueprint
+*.xccheckout
+
+### ReactNative.macOS Stack ###
+# General
+
+# Icon must end with two \r
+
+# Thumbnails
+
+# Files that might appear in the root of a volume
+
+# Directories potentially created on remote AFP share
 
 ### Ruby ###
 *.gem
@@ -577,8 +574,17 @@ build-iPhoneSimulator/
 # Used by RuboCop. Remote config files pulled in from inherit_from directive.
 # .rubocop-https?--*
 
+### SwiftPackageManager ###
+Packages
+.build/
+xcuserdata
+DerivedData/
+*.xcodeproj
+
+
 ### VisualStudioCode ###
 .vscode/*
+!.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
@@ -599,7 +605,6 @@ build-iPhoneSimulator/
 
 
 ### Xcode Patch ###
-.xcode.env.local
 *.xcodeproj/*
 !*.xcodeproj/project.pbxproj
 !*.xcodeproj/xcshareddata/
@@ -624,7 +629,6 @@ yalc.lock
 !.yarn/plugins
 !.yarn/sdks
 !.yarn/versions
-yarn.lock
 
 # if you are NOT using Zero-installs, then:
 # comment the following lines
@@ -743,7 +747,25 @@ hs_err_pid*
 
 !/gradle/wrapper/gradle-wrapper.jar
 
-# End of https://www.toptal.com/developers/gitignore/api/buck,node,ruby,yalc,macos,xcode,android,fastlane,intellij,cocoapods,reactnative,androidstudio,visualstudiocode,yarn
+# End of https://www.toptal.com/developers/gitignore/api/buck,node,ruby,yalc,yarn,macos,xcode,android,fastlane,intellij,cocoapods,reactnative,androidstudio,visualstudiocode,swiftpackagemanager
 
 # AI coding assistants: local, per-user state
 .claude/settings.local.json
+
+# Keystore files
+keystore.properties
+
+# Android Patch
+.kotlin/
+
+# CocoaPods
+Podfile.lock
+
+# Xcode Patch
+.xcode.env.local
+
+# SPM Patch
+Package.resolved
+
+# yarn
+yarn.lock

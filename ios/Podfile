@@ -7,6 +7,7 @@ end
 
 node_require("react-native/scripts/react_native_pods.rb")
 node_require("react-native-permissions/scripts/setup.rb")
+node_require("@nevis-security/nevis-mobile-authentication-sdk-react/scripts/nevis_pods.rb")
 
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
@@ -16,6 +17,10 @@ setup_permissions([
 	"FaceID"
 ])
 
+# The native Nevis Mobile Authentication SDK is resolved through Swift Package Manager by the
+# NevisMobileAuthenticationSdkReact podspec. The flavor is selected by `NEVIS_PRODUCT` (see package.json).
+ENV["NEVIS_USE_SPM"] = "1"
+
 linkage = ENV["USE_FRAMEWORKS"]
 unless linkage.nil?
 	Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
@@ -23,9 +28,6 @@ unless linkage.nil?
 end
 
 target "nevis_mobile_authentication_sdk_example_app_react" do
-	pod "NevisMobileAuthentication-Debug", "~> 4.8.0", configurations: ["Debug"]
-	pod "NevisMobileAuthentication", "~> 4.8.0", configurations: ["Release"]
-
 	config = use_native_modules!
 
 	use_react_native!(
@@ -46,6 +48,11 @@ target "nevis_mobile_authentication_sdk_example_app_react" do
 			config[:reactNativePath],
 			mac_catalyst_enabled: false
 			# ccache_enabled: true
+		)
+
+		nevis_post_install(
+			installer,
+			app_target: "nevis_mobile_authentication_sdk_example_app_react"
 		)
 	end
 end
