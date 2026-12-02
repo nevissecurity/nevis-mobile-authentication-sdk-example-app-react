@@ -48,7 +48,7 @@ module Fastlane
 							if line.match?(/\b#{Regexp.escape(constant_name)}\b/)
 								if mode == "replace"
 									components = line.strip.split
-									current_value = components[components.length - 1].tr("\"", "")
+									current_value = components[-1].tr("\"", "")
 									line.replace line.sub(current_value, constant_value)
 									temp_file.puts line
 								elsif mode == "append"
