@@ -65,13 +65,33 @@ The package repository only exposes the `debug` flavor. To use the `release` fla
 <details>
 <summary>iOS</summary>
 
-Native iOS dependencies of this project (including the Nevis Mobile Authentication Client SDK for iOS) are provided via [Cocoapods](https://cocoapods.org/). Please install all dependencies by running
+Native iOS dependencies of this project are installed with [CocoaPods](https://cocoapods.org/), but the Nevis Mobile Authentication Client SDK for iOS is resolved through [Swift Package Manager](https://github.com/nevissecurity/nevis-mobile-authentication-sdk-ios-package) (SPM).
+
+> :bangbang: **IMPORTANT** \
+> **From version `5.5.0`, the example app uses Swift Package Manager (`NEVIS_USE_SPM=1`) to resolve the native SDK.** The CocoaPods trunk became read-only on December 2, 2026, so the native iOS SDK is published only as a Swift package from then on. The `NevisMobileAuthentication` and `NevisMobileAuthentication-Debug` pods are therefore no longer declared in the [Podfile](/ios/Podfile), the plugin's podspec adds the native SDK itself. CocoaPods is still used to install the plugin and React Native, `pod install` still has to be run.
+
+Please install all dependencies by running
 
 ```bash
-USE_FRAMEWORKS=static pod install
+# Debug flavor
+USE_FRAMEWORKS=dynamic NEVIS_USE_SPM=1 NEVIS_PRODUCT=NevisMobileAuthentication-Debug pod install
+
+# Release flavor
+USE_FRAMEWORKS=dynamic NEVIS_USE_SPM=1 pod install
 ```
 
-Note that if you use the yarn scripts described in the Build & run section, this will be done automatically.
+| `NEVIS_PRODUCT`                       | Flavor                                                                                        |
+|---------------------------------------|-----------------------------------------------------------------------------------------------|
+| `NevisMobileAuthentication` (default) | Release: all protection mechanisms enabled, runs only on physical devices (no simulator)      |
+| `NevisMobileAuthentication-Debug`     | Debug: a subset of the protection mechanisms, logging enabled, runs on devices and simulators |
+
+> :bangbang: **IMPORTANT** \
+> **Dynamic linkage is required** (`USE_FRAMEWORKS=dynamic`), as SPM dependencies are not compatible with static linking.
+
+> :bulb: **NOTE** \
+> SPM does not support configuration based linkage, only one flavor can be linked at a time. The flavor is chosen when `pod install` runs, not by the Xcode build configuration. Run `pod install` again with the proper `NEVIS_PRODUCT` value when you switch between Debug and Release builds.
+
+Note that if you use the yarn scripts described in the Build & run section (`yarn pods` for Debug, `yarn pods:release` for Release), this will be done automatically.
 
 **Bitcode Support**
 

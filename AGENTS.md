@@ -29,7 +29,7 @@ How the SDK is consumed:
 - **React Native plugin** from npm: `@nevis-security/nevis-mobile-authentication-sdk-react`, constrained in `package.json`.
 - The plugin wraps the native SDKs, and **the app has to add the native SDKs itself**:
   - **Android**: `ch.nevis:nevis-mobile-authentication-sdk-android-debug`, declared as `debugImplementation` in `android/app/build.gradle`. It comes from GitHub Packages at `https://maven.pkg.github.com/nevissecurity/nevis-mobile-authentication-sdk-android-package` (declared in `android/build.gradle`), which needs `GH_USERNAME` and `GH_PERSONAL_ACCESS_TOKEN` (a token with the `read:packages` scope), as environment variables or in `~/.gradle/gradle.properties`. That repository only hosts the **debug flavor**; see `README.md` for how to get the release flavor.
-  - **iOS**: CocoaPods (`ios/Podfile`). `NevisMobileAuthentication-Debug` is linked for the `Debug` configuration and `NevisMobileAuthentication` (release flavor) for `Release`.
+  - **iOS**: CocoaPods (`ios/Podfile`) with the native SDK resolved through Swift Package Manager (`NEVIS_USE_SPM=1`, set by the Podfile). `yarn pods` links the `NevisMobileAuthentication-Debug` product, `yarn pods:release` the `NevisMobileAuthentication` (release flavor) product.
 - The plugin and the native SDKs don't necessarily share the same version number. Look up which native SDK versions belong to a plugin version in the [support matrix](https://docs.nevis.net/configurationguide/nevis-lifecycle/Support-Policies-for-Third-Party-Software/access-app-and-mobile-sdk#react-native-plugin).
 - See the [React Native installation guide](https://docs.nevis.net/mobilesdk/guide/installation/react-native-installation) and [SDK flavors](https://docs.nevis.net/mobilesdk/guide/introduction#sdk-flavors).
 
@@ -92,7 +92,7 @@ yarn formatcheck        # Prettier check (.prettierrc)
 yarn check-dependencies # React Native dependency alignment (rnx-align-deps)
 ```
 
-Requirements: the Node version in `.nvmrc` (see also `engines` in `package.json`), Yarn (`packageManager` in `package.json`), Java 17, Xcode and CocoaPods. iOS pods must be installed with `USE_FRAMEWORKS=static`; `yarn pods` does this for you. The app uses the React Native New Architecture. There are no automated tests; to verify changes, run the app against a backend.
+Requirements: the Node version in `.nvmrc` (see also `engines` in `package.json`), Yarn (`packageManager` in `package.json`), Java 17, Xcode and CocoaPods. iOS pods must be installed with `USE_FRAMEWORKS=dynamic` and `NEVIS_USE_SPM=1`; `yarn pods` (Debug) and `yarn pods:release` do this for you. The app uses the React Native New Architecture. There are no automated tests; to verify changes, run the app against a backend.
 
 ## Architecture
 

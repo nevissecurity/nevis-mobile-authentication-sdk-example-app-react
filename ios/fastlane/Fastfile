@@ -100,31 +100,10 @@ def report_on_error(message, exception)
 	UI.user_error!(exception.to_s)
 end
 
-##
-# Prepends a private CocoaPods source repository URL to the Podfile.
-#
-# @param private_pod_repository_url [String] The URL of the private CocoaPods
-#   spec repository to prepend as a source in the Podfile.
-# @return [void]
-#
-# @raise [Errno::ENOENT] If the Podfile does not exist at the expected path.
-# @raise [IOError] If reading or writing the Podfile fails.
-def prepare_podfile(private_pod_repository_url)
-	filename = File.join("./../Podfile")
-	File.open(filename, "r") do |original_lines|
-		File.unlink(filename)
-		File.open(filename, "w") do |new_lines|
-			new_lines.write "source '#{private_pod_repository_url}'\n"
-			new_lines.write(original_lines.read)
-		end
-	end
-end
-
 platform :ios do
 	desc "Pull request build"
 	desc ""
 	lane :pr do |options|
-		utilize_private_repos
 		build(options)
 	end
 
@@ -134,7 +113,6 @@ platform :ios do
 	desc " * **`build_number`**: The build number of the application."
 	desc ""
 	lane :develop do |options|
-		utilize_private_repos
 		distribute(options)
 	end
 
@@ -150,13 +128,6 @@ platform :ios do
 	####
 	#### Private lanes
 	####
-
-	desc "Utilize private repositories"
-	desc ""
-	private_lane :utilize_private_repos do
-		private_pod_repository_url = ENV["PRIVATE_NATIVE_IOS_REPOSITORY_URL"]
-		prepare_podfile(private_pod_repository_url) if private_pod_repository_url
-	end
 
 	desc "Build the application"
 	desc ""
@@ -234,7 +205,7 @@ platform :ios do
 			)
 
 			Dir.chdir("..") do
-				Actions.sh("yarn pods", error_callback: lambda {
+				Actions.sh("yarn pods:release", error_callback: lambda { |result|
 					raise "❌ Pod install failed! Result: #{result}"
 				})
 			end
