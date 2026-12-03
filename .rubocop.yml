@@ -3,6 +3,8 @@ AllCops:
   TargetRubyVersion: 3.4
   Exclude:
     - "**/vendor/**/*"
+    - "**/node_modules/**/*"
+    - "**/Pods/**/*"
     - "**/build/**/*"
 
 # Layout Cops
